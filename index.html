@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202628">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="ritmo-192.png">
+<link rel="apple-touch-icon" href="ritmo-192.png">
+<meta name="description" content="Seu espaço pessoal para planejar a rotina e acompanhar metas.">
+<title>Ritmo | Minha rotina</title>
+<style>
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#202923;background:#eef2ee;font-size:16px;--ink:#202923;--muted:#52645b;--border:#dce5dd;--green:#20543e;--lime:#e5f1b3}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #638923;outline-offset:3px}header{border-bottom:1px solid #d7e2d9;background:#f8faf7}.bar,main{width:min(1120px,calc(100% - 40px));margin:auto}.bar{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-size:1.45rem;letter-spacing:-.06em;font-weight:800}.brand span{display:grid;place-items:center;width:38px;height:38px;background:var(--green);color:white;border-radius:12px;letter-spacing:0}.btn{border:1px solid var(--border);background:white;color:var(--green);border-radius:11px;padding:9px 14px;font-weight:650}.primary{background:var(--green);color:white;border-color:var(--green)}.small{font-size:.875rem;padding:7px 10px}.ghost{background:transparent}.bar .btn{font-size:.9rem}main{padding:30px 0 55px}.hero{overflow:hidden;position:relative;background:#204b39;color:white;border-radius:24px;padding:31px 34px;min-height:211px;display:flex;align-items:center;justify-content:space-between;gap:22px}.hero>*{z-index:1}.hero:before,.hero:after{content:"";position:absolute;right:-85px;top:-150px;width:410px;height:410px;border:1px solid #ffffff2a;border-radius:50%;pointer-events:none}.hero:after{right:-112px;top:-180px;width:465px;height:465px}.hero .date{color:#edf4cb;font-size:.9rem;text-transform:capitalize}.hero h1{font-size:clamp(2.1rem,5vw,3.45rem);letter-spacing:-.065em;margin:6px 0 7px;line-height:1.04}.hero p{margin:0;color:#e0e9e2}.score{min-width:165px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff36;padding:15px 17px}.score strong{display:block;color:#ebf5be;font-size:1.75rem}.score span{font-size:.875rem}.meter{height:6px;border-radius:20px;background:#ffffff35;margin-top:12px;overflow:hidden}.meter div{background:var(--lime);height:100%;transition:width .2s}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:19px;margin-top:20px;align-items:start}.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:23px;min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font-size:1.25rem;letter-spacing:-.035em}p.hint,.empty{color:var(--muted);font-size:.92rem;line-height:1.5;margin:7px 0 0}.daybar{margin:18px 0 7px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.daybar input{max-width:155px}input:not([type=checkbox]),select{min-width:0;border:1px solid #c8d6cb;border-radius:9px;padding:8px 9px;background:white;color:var(--ink)}.row{display:flex;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid #eaf0eb}.row:last-child{border-bottom:0;padding-bottom:2px}.row input{accent-color:var(--green);width:19px;height:19px;flex:none;margin:0}.grow{min-width:0;flex:1;overflow-wrap:anywhere}.grow strong{display:block}.done strong{text-decoration:line-through;color:var(--muted)}.meta{font-size:.83rem;color:var(--muted);margin-top:4px}.pill{display:inline-block;padding:2px 7px;border-radius:7px;background:#ecf2df;color:#3a5326}.side{display:grid;gap:16px}.goal{padding-top:14px;margin-top:14px;border-top:1px solid #eaf0eb}.goal:first-child{margin-top:12px}.goal .meter{background:#ebf0e9;margin:8px 0 0}.goal .meter div{background:#558460}.side .heading{align-items:flex-start}.notice{margin-top:15px;background:#edf4d6;border-radius:10px;padding:12px;color:#283520}.notice[hidden]{display:none}dialog{border:1px solid var(--border);border-radius:20px;padding:23px;width:min(460px,calc(100vw - 28px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:#12281d85}form{display:grid;gap:14px;margin-top:16px}label.field{display:grid;gap:5px;font-weight:600}label.check{display:flex;align-items:center;gap:8px}.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.danger{color:#8d2b2b;margin-right:auto}.footer{margin:16px 2px 0;color:var(--muted);font-size:.83rem}@media(max-width:760px){.layout{grid-template-columns:1fr}.bar,main{width:calc(100% - 28px)}.hero{padding:23px}.card{padding:17px}}@media(max-width:460px){.hero{display:block}.score{margin-top:18px}.heading{align-items:flex-start}.btn{padding-inline:10px}.small{padding-inline:8px}}
+
+.task-check{display:flex;align-items:center;gap:13px;min-height:48px;flex:1;cursor:pointer;border-radius:12px}
+.task-check input{appearance:none;background:#fff;border:2px solid #789884;border-radius:8px;width:27px;height:27px;margin:0;display:grid;place-items:center;cursor:pointer}
+.task-check input:checked{background:var(--green);border-color:var(--green);color:#fff}
+.task-check input:checked::after{content:"";width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row{padding:8px 0;min-height:66px}
+.task-status{color:#37684e;font-weight:650}
+.day-summary{font-size:.875rem;color:var(--muted);margin:14px 0 2px}
+@media(max-width:760px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .bar{min-height:68px}
+  main{padding-top:16px}
+  .hero{border-radius:20px;min-height:0}
+  .hero h1{font-size:2.3rem}
+  .score{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:10px 12px}
+  .score strong{font-size:1.15rem}
+  .score .meter{grid-column:1/-1;margin-top:6px}
+  .layout{margin-top:14px;gap:14px}
+  .btn{min-height:44px}
+  .daybar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:6px}
+  .daybar input{width:100%;max-width:none;min-height:44px}
+  .daybar .step{font-size:1.35rem;padding:0}
+  .row .btn{min-width:52px}
+}
+
+:root{--ink:#152824;--muted:#4e645d;--border:#dbe8e0;--green:#174e3e;--lime:#dbf699;background:#eff5f0;color:var(--ink)}
+body{background:radial-gradient(ellipse at 85% 0,#e2f2e8 0,transparent 48rem),#eff5f0;min-height:100vh}
+header{background:#f8fcf9e8;border-color:#dbe8e0}
+.brand{letter-spacing:-.045em}.brand .brand-mark{background:#174e3e;box-shadow:0 4px 9px #174e3e30}
+svg{display:block;width:1.15em;height:1.15em;flex:none}.brand svg{width:23px;height:23px;color:#dbf699}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;transition:background-color .16s,border-color .16s,box-shadow .16s}.btn:hover{background:#edf5ef}.btn.primary:hover{background:#236650}.btn.primary{box-shadow:0 3px 8px #174e3e26}.btn.ghost:hover{background:#e9f2eb}
+.hero{background:radial-gradient(ellipse at 88% 40%,#326f56 0,transparent 55%),linear-gradient(115deg,#102e29,#164c3c);border:1px solid #194e3c;box-shadow:0 12px 26px #174e3e21}
+.hero:before,.hero:after{border-color:#dcf69940;right:-44px;top:-176px}.hero:after{right:-81px;top:-206px}
+.hero h1{font-weight:800}.hero .date{font-weight:650;letter-spacing:.01em}.hero p{color:#e1eee6}
+.score{display:grid;grid-template-columns:36px auto;align-items:center;gap:0 10px;background:#fbffef14;border-color:#efffe04a;backdrop-filter:blur(5px)}
+.score-icon{display:grid;place-items:center;width:36px;height:36px;grid-row:span 2;border-radius:12px;background:#dbf699;color:#194e3c}.score-icon svg{width:21px;height:21px;stroke-width:2.25}
+.score strong{line-height:1.1;color:#e7feb3}.score .meter{grid-column:1/-1}
+.card{border-radius:22px;box-shadow:0 6px 20px #234c3911;background:#fff}
+.heading h2{display:flex;align-items:center;gap:9px}.heading h2 svg{color:#28654f}.daybar{margin-top:16px}
+.row{border-bottom-color:#e8f1eb}.row.done .task-check{background:#eaf5ed}.task-check{padding:4px 7px}
+.goal{padding-top:12px;margin-top:12px}.goal .meter{height:7px;background:#edf3ed}.goal .meter div{background:linear-gradient(90deg,#327a5f,#70a05b)}
+.goal-icon{display:grid;place-items:center;align-self:center;flex:none;width:36px;height:36px;border-radius:12px;background:#e8f3ec;color:#28654f}.goal .heading{align-items:center;gap:9px}
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 18px;margin:19px 2px 0;padding:13px 0;border-top:1px solid var(--border)}.footer span{display:inline-flex;align-items:center;gap:6px}.footer a{color:#174e3e;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}.footer a:hover{color:#286b50}
+@media(max-width:760px){.card{border-radius:18px}.hero .score{grid-template-columns:30px auto 1fr;gap:0 8px}.score-icon{grid-row:auto;width:30px;height:30px;border-radius:9px}.score-icon svg{width:17px;height:17px}.hero .score strong{white-space:nowrap}.hero .score .meter{margin-top:7px}}
+@media(max-width:370px){.card{padding:14px}.heading h2{gap:6px;font-size:1.13rem}.heading .btn{gap:4px;padding-inline:7px}.hero{padding:18px}.hero .score span{font-size:.78rem}.bar .btn{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+:root{--ink:#edf1f0;--muted:#aab7b2;--border:#394442;--green:#80e5aa;--lime:#8cf3b4;color-scheme:dark;background:#191e20;color:var(--ink)}
+body{background:radial-gradient(ellipse at 78% -10%,#233b33,transparent 48rem),#191e20}
+header{background:#202628ed;border-color:#36413e}.brand .brand-mark{width:44px;height:44px;background:#242f2d;border:1px solid #486657;box-shadow:none;color:#effcf3}.brand .brand-mark svg{width:36px;height:36px;color:inherit}
+.btn{background:#262e30;color:#ecf6f0;border-color:#46544f}.btn.primary{background:#8aefb3;color:#18281f;border-color:#8aefb3}.btn:hover,.btn.ghost:hover{background:#364442}.btn.primary:hover{background:#a1f8c4}.btn:disabled{opacity:.42;cursor:default}
+.card{background:#232a2c;border-color:var(--border);box-shadow:0 6px 20px #11161932}.heading h2 svg{color:#8aefb3}.hero{background:radial-gradient(ellipse at 85% 35%,#30674e,transparent 64%),linear-gradient(115deg,#25312f,#243e33);border-color:#49685a;box-shadow:none}.hero:before,.hero:after{border-color:#94efb537}.hero .date,.score strong{color:#a4f5c1}.score-icon{background:#89edb0;color:#183225}
+input:not([type=checkbox]),select{background:#252d2e;color:var(--ink);border-color:#4b5954}.task-check input{background:#26312e;border-color:#82a594}.task-check input:checked{color:#142b1d}.row.done .task-check{background:#2b3d34}.task-status{color:#9bedb9}.row,.goal{border-color:#394643}.goal-icon{background:#2d4338;color:#9bedb9}.goal .meter{background:#384845}.goal .meter div{background:linear-gradient(90deg,#58a87a,#8aefb3)}.footer a,.footer a:hover{color:#9bedb9}dialog{background:#232a2c}.danger{color:#ffacac}
+[hidden]{display:none!important}.view-nav{display:flex;gap:5px;background:#232a2c;border:1px solid var(--border);border-radius:14px;padding:4px;margin:0 0 18px;width:max-content;max-width:100%}
+.view-link,.periods span{border:0;border-radius:10px;padding:9px 16px;min-height:42px;display:grid;place-items:center;background:transparent;color:var(--muted);font-weight:650;cursor:pointer}.view-link[aria-pressed="true"],.periods input:checked+span{background:#334a3d;color:#b5f8cc}.view-link:hover,.periods span:hover{background:#34413c}
+.performance-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.performance-heading h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.05;letter-spacing:-.055em;margin:0}.periods{display:flex;gap:2px;border:1px solid var(--border);border-radius:14px;background:#232a2c;padding:4px;margin:0;min-width:0}.periods label{position:relative}.sr-only,.periods input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.periods input:focus-visible+span{outline:2px solid #a6f8c3;outline-offset:2px}
+.report-range{display:flex;align-items:center;gap:8px;margin:17px 0}.report-range strong{min-width:10rem;text-align:center;font-size:.9rem}.report-range .btn{width:44px;height:44px;padding:0;font-size:1.3rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{display:grid;gap:6px;align-content:start}.metric span{color:var(--muted);font-size:.87rem}.metric strong{font-size:1.85rem;line-height:1.1;color:#a3f5bf}.metric .metric-text{font-size:1.28rem;overflow-wrap:anywhere}
+.report-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px;align-items:start}.report-areas{grid-column:1/-1}.trend-bars{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:clamp(3px,1.1vw,12px);list-style:none;padding:0;margin:18px 0 0}.trend-bars li{display:grid;gap:5px;grid-template-rows:20px 110px auto;text-align:center;font-size:.85rem;min-width:0}.trend-bars span:last-child{color:var(--muted)}.bar-track{display:flex;align-items:end;background:#303c3a;border-radius:7px;overflow:hidden}.bar-fill{width:100%;background:linear-gradient(#9af1bc,#478b65);border-radius:7px 7px 0 0}
+.ranking{padding:0;list-style:none;margin:12px 0 0}.ranking li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}.ranking li:last-child{border-bottom:0}.ranking li span:first-child{overflow-wrap:anywhere;min-width:0}.ranking li span:last-child:not(:first-child){color:#a3f5bf;text-align:right;flex:none;font-size:.88rem}.ranking small{display:block;color:var(--muted);font-size:.77rem}.ranking .empty{display:block}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric:last-child{grid-column:1/-1}.report-grid{grid-template-columns:1fr}.metric,.trend{padding:14px}.trend-bars li{font-size:.7rem;grid-template-rows:17px 86px auto}.view-nav{margin-bottom:13px}}
+
+#backup-feedback:empty{display:none}
+#backup-feedback{color:#b5f8cc;line-height:1.45}
+#backup-file{width:100%;min-height:44px;font-size:.9rem}
+#backup-file::file-selector-button{font:inherit;color:var(--ink);background:#354642;border:1px solid #567069;border-radius:7px;padding:5px 8px;margin-right:7px}
+.footer #backup-button{min-height:44px}
+
+.week-picker{margin:0;min-width:0;border:1px solid #4b5954;border-radius:12px;padding:9px}
+.week-picker legend{font-size:.9rem;font-weight:650;padding:0 4px}
+.week-options{display:flex;flex-wrap:wrap;gap:5px}
+.week-option{position:relative}
+.week-option input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.week-option span{display:grid;place-items:center;min-height:44px;min-width:40px;border-radius:9px;border:1px solid #46544f;color:var(--muted);font-size:.82rem;cursor:pointer}
+.week-option input:checked+span{background:#334a3d;border-color:#80e5aa;color:#b5f8cc;font-weight:700}
+.week-option input:focus-visible+span{outline:2px solid #a6f8c3;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8a4 4 0 0 0-7 1 5 5 0 0 0-4 7 5 5 0 0 0 1 7 5 5 0 0 0 7 4 4 4 0 0 0 3-4V8Zm0 0a4 4 0 0 1 7 1 5 5 0 0 1 5 5M10 9c0 2 1 3 3 4m-7 3c2 0 4 1 4 3m4 8v-4m3-7c2 0 3-1 3-3"/><path d="M23 18h9v4a4.5 4.5 0 0 1-9 0v-4Zm0 1h-3v2a3 3 0 0 0 3 3m9-5h3v2a3 3 0 0 1-3 3m-4.5 2.5V31m-4 0h8" stroke="#86efac"/></svg></span> Ritmo</div><button class="btn ghost" id="reminder-button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-11 12a2 2 0 0 0 4 0"/></svg><span>Lembrete diário</span></button></div></header>
+<main>
+<nav class="view-nav" aria-label="Seções do Ritmo"><button type="button" class="view-link" id="nav-planner" aria-controls="planner-view" aria-pressed="true">Rotina</button><button type="button" class="view-link" id="nav-performance" aria-controls="performance-view" aria-pressed="false">Rendimento</button></nav>
+<div id="planner-view">
+<section class="hero" aria-labelledby="title">
+<div><div class="date" id="hero-date"></div><h1 id="title">Minha rotina</h1><p>Escolha o que merece seu tempo hoje.</p></div>
+<div class="score"><div class="score-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div><strong id="score">0 de 0</strong><span id="score-label">tarefas concluídas hoje</span><div class="meter" aria-hidden="true"><div id="score-bar"></div></div></div>
+</section>
+<div class="notice" id="notice" role="status" hidden></div>
+<div class="layout">
+<section class="card" aria-labelledby="agenda-title">
+<div class="heading"><h2 id="agenda-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> Planejamento</h2><button class="btn primary" id="new-task"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Tarefa</button></div>
+<div class="daybar"><button class="btn small step" id="prev" aria-label="Dia anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><input id="day" type="date" aria-label="Data do planejamento"><button class="btn small step" id="next" aria-label="Dia seguinte"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button class="btn small ghost" id="today">Hoje</button></div><p class="day-summary" id="day-summary" role="status"></p>
+<div id="tasks"></div>
+</section>
+<aside class="side">
+<section class="card" aria-labelledby="goals-title"><div class="heading"><h2 id="goals-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Metas da semana</h2><button class="btn small" id="new-goal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Meta</button></div><p class="hint" id="week"></p><div id="goals"></div></section>
+</aside>
+</div>
+</div>
+<section id="performance-view" aria-labelledby="performance-title" hidden>
+  <div class="performance-heading">
+    <div><h1 id="performance-title">Seu rendimento</h1><p class="hint">Acompanhe o que você colocou em prática.</p></div>
+    <fieldset class="periods"><legend class="sr-only">Período do rendimento</legend><label><input type="radio" name="period" value="week" checked><span>Semana</span></label><label><input type="radio" name="period" value="month"><span>Mês</span></label><label><input type="radio" name="period" value="year"><span>Ano</span></label></fieldset>
+  </div>
+  <div class="report-range"><button type="button" class="btn step" id="period-prev" aria-label="Período anterior">‹</button><strong id="period-label" role="status"></strong><button type="button" class="btn step" id="period-next" aria-label="Próximo período">›</button></div>
+  <div class="metrics">
+    <div class="card metric"><span>Tarefas concluídas</span><strong id="metric-done">0</strong><span id="metric-delta"></span></div>
+    <div class="card metric"><span>Dias ativos</span><strong id="metric-days">0</strong><span>Com pelo menos um check</span></div>
+    <div class="card metric"><span>Área mais praticada</span><strong class="metric-text" id="metric-area">—</strong><span id="metric-area-count">Sem conclusões vinculadas</span></div>
+  </div>
+  <div class="report-grid">
+    <section class="card trend" aria-labelledby="trend-title"><h2 id="trend-title">Evolução no período</h2><p class="hint">Tarefas concluídas por intervalo.</p><ol id="trend-bars" class="trend-bars"></ol></section>
+    <section class="card" aria-labelledby="top-tasks-title"><h2 id="top-tasks-title">Tarefas mais feitas</h2><ol id="top-tasks" class="ranking"></ol></section>
+    <section class="card report-areas" aria-labelledby="top-areas-title"><h2 id="top-areas-title">Rendimento por área</h2><p class="hint">Comparação com o intervalo equivalente do período anterior.</p><ol id="top-areas" class="ranking"></ol></section>
+  </div>
+</section>
+<footer class="footer"><button class="btn small ghost" type="button" id="backup-button">Backup de dados</button><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> Dados salvos neste navegador</span><a href="https://github.com/bruninho182" target="_blank" rel="noopener noreferrer">Desenvolvido por Bruno Ferreira</a></footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><h2 id="editor-title"></h2><form id="form"></form></dialog>
+<dialog id="backup-dialog" aria-labelledby="backup-title">
+<h2 id="backup-title">Backup de dados</h2>
+<p class="hint">Leve suas tarefas, metas, histórico e lembretes para outro aparelho.</p>
+<form id="backup-form">
+  <button class="btn" type="button" id="backup-export">Exportar CSV</button>
+  <label class="field">Arquivo para importar<input id="backup-file" type="file" accept=".csv,text/csv" required aria-describedby="backup-hint"></label>
+  <p class="hint" id="backup-hint">A importação substitui os dados deste navegador. Exporte os dados atuais antes, se quiser guardá-los.</p>
+  <div id="backup-feedback" role="status" aria-live="polite"></div>
+  <div class="actions"><button class="btn" type="button" id="backup-close">Fechar</button><button class="btn primary" type="submit" id="backup-import">Importar CSV</button></div>
+</form>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const dateKey = d => [d.getFullYear(), d.getMonth()+1, d.getDate()].map((n,i)=>String(n).padStart(i===0?4:2,"0")).join("-");
+const localDate = key => new Date(key+"T12:00:00");
+const todayKey = () => dateKey(new Date());
+const move = (key,n) => { const d=localDate(key); d.setDate(d.getDate()+n); return dateKey(d); };
+const storageKey = "ritmo-planner-v1";
+const starter = {
+  goals:[{id:"ingles",title:"Inglês",target:3},{id:"exercicio",title:"Exercício",target:3},{id:"estudo",title:"Estudos",target:3},{id:"pessoal",title:"Desenvolvimento pessoal",target:1}],
+  tasks:[],reminder:{enabled:false,time:"19:00"},lastReminder:""
+};
+let state;
+try { state=JSON.parse(localStorage.getItem(storageKey)) || starter; }
+catch { state=starter; }
+let day=todayKey();
+let reportAnchor=todayKey();
+let reportPeriod="week";
+state.completions ??= state.tasks.flatMap(task=>task.done.map(key=>completion(task,key)));
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{$("notice").hidden=false;$("notice").textContent="O navegador bloqueou o armazenamento. As mudanças duram até fechar ou recarregar a página.";}};
+const uid=()=>globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+const weekdays=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const weekdayOrder=[1,2,3,4,5,6,0];
+const isScheduled=(task,key)=>key>=task.start&&(task.daily||(task.weekdays?.length?task.weekdays.includes(localDate(key).getDay()):task.start===key));
+const forDay=key=>state.tasks.filter(task=>isScheduled(task,key)||task.done.includes(key)).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99"));
+const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;};
+const btn=(label,fn,cls="btn small")=>{const b=el("button",cls,label);b.type="button";b.onclick=fn;return b;};
+const goalIcons={"ingles":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14\"/></svg>","exercicio":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10\"/></svg>","estudo":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7\"/></svg>","pessoal":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21v-9m0 4c-5 0-8-3-8-7 4 0 8 2 8 7Zm0-2c0-5 3-8 8-8 0 4-3 8-8 8Z\"/></svg>","default":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>"};
+const dateLabel=new Intl.DateTimeFormat("pt-BR",{dateStyle:"full"});
+const shortDate=new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"short"});
+function width(node,done,total){node.style.width=(total?Math.min(100,done/total*100):0)+"%";}
+function render(){
+  if(!$("performance-view").hidden)renderPerformance();
+  const today=todayKey(), todayTasks=forDay(today), completed=todayTasks.filter(t=>t.done.includes(today)).length;
+  $("hero-date").textContent=dateLabel.format(localDate(today));
+  $("score").textContent=completed+" de "+todayTasks.length;
+  width($("score-bar"),completed,todayTasks.length);
+  $("day").value=day;
+  const tasks=$("tasks"); tasks.replaceChildren();
+  const scheduled=forDay(day);
+  const doneCount=scheduled.filter(task=>task.done.includes(day)).length;
+  $("day-summary").textContent=scheduled.length ? doneCount+" de "+scheduled.length+" concluídas neste dia" : "";
+  if(!scheduled.length)tasks.append(el("p","empty","Nenhuma tarefa neste dia. Adicione uma ação que caiba na sua rotina."));
+  for(const task of scheduled){
+    const checked=task.done.includes(day), row=el("div",checked?"row done":"row");
+    const check=el("input");check.type="checkbox";check.checked=checked;check.setAttribute("aria-label","Concluir "+task.title);
+    check.id="task-check-"+task.id;
+    check.onchange=()=>{
+      task.done=check.checked?[...new Set([...task.done,day])]:task.done.filter(key=>key!==day);
+      state.completions=state.completions.filter(entry=>entry.task!==task.id||entry.day!==day);
+      if(check.checked)state.completions.push(completion(task,day));
+      save();render();$(check.id)?.focus();
+    };
+    const copy=el("div","grow");
+    copy.append(el("strong","",task.title));
+    const details=[task.time,state.goals.find(g=>g.id===task.goal)?.title,task.daily?"Todos os dias":weekdayOrder.filter(index=>task.weekdays?.includes(index)).map(index=>weekdays[index]).join(", ")].filter(Boolean);
+    if(checked)copy.append(el("div","meta task-status","Concluída"));
+    if(details.length)copy.append(el("div","meta",details.join(" · ")));
+    const edit=btn("Editar",()=>editTask(task),"btn small ghost"); edit.setAttribute("aria-label","Editar "+task.title);
+    const label=el("label","task-check");label.append(check,copy);
+    row.append(label,edit);tasks.append(row);
+  }
+  const monday=move(day,-((localDate(day).getDay()+6)%7)), sunday=move(monday,6);
+  $("week").textContent=shortDate.format(localDate(monday))+" – "+shortDate.format(localDate(sunday))+" · tarefas concluídas";
+  const goals=$("goals");goals.replaceChildren();
+  if(!state.goals.length)goals.append(el("p","empty","Crie uma meta e vincule tarefas a ela."));
+  for(const goal of state.goals){
+    const count=state.tasks.filter(t=>t.goal===goal.id).reduce((sum,t)=>sum+t.done.filter(key=>key>=monday&&key<=sunday).length,0);
+    const box=el("div","goal"), line=el("div","heading"), copy=el("div","grow");
+    copy.append(el("strong","",goal.title),el("div","meta",count+" / "+goal.target+" tarefas"));
+    const edit=btn("Editar",()=>editGoal(goal),"btn small ghost");edit.setAttribute("aria-label","Editar meta "+goal.title);
+    const symbol=el("span","goal-icon");symbol.innerHTML=Object.hasOwn(goalIcons,goal.id)?goalIcons[goal.id]:goalIcons.default;line.append(symbol,copy,edit);const track=el("div","meter"), fill=el("div");width(fill,count,goal.target);track.append(fill);box.append(line,track);goals.append(box);
+  }
+}
+function field(name,label,type,value="",opts={}){
+  const wrap=el("label","field",label), input=el("input");input.name=name;input.type=type;input.value=value;Object.assign(input,opts);wrap.append(input);return wrap;
+}
+function checkbox(name,label,value){
+  const wrap=el("label","check"), input=el("input");input.name=name;input.type="checkbox";input.checked=value;wrap.append(input,document.createTextNode(label));return wrap;
+}
+function show(title,fields,commit,remove,extra){
+  const form=$("form"), dialog=$("editor");
+  $("editor-title").textContent=title;
+  const actions=el("div","actions");
+  if(remove)actions.append(btn("Excluir",()=>{if(confirm("Excluir este item?")){remove();save();dialog.close();render();}},"btn small danger"));
+  actions.append(btn("Cancelar",()=>dialog.close()),el("button","btn primary","Salvar"));
+  form.replaceChildren(...fields,...(extra?[extra]:[]),actions);
+  form.onsubmit=e=>{e.preventDefault();if(commit(new FormData(form))===false)return;save();dialog.close();render();};
+  dialog.showModal();
+}
+function editTask(task){
+  const wrap=el("label","field","Meta vinculada"), select=el("select");select.name="goal";
+  select.add(new Option("Sem meta",""));for(const goal of state.goals)select.add(new Option(goal.title,goal.id));select.value=task?.goal||"";wrap.append(select);
+  const repeatField=el("label","field","Repetição"), repeat=el("select");
+  repeat.name="repeat";
+  repeat.add(new Option("Uma vez","once"));
+  repeat.add(new Option("Todos os dias","daily"));
+  repeat.add(new Option("Dias da semana","weekly"));
+  repeat.value=task?.daily?"daily":task?.weekdays?.length?"weekly":"once";
+  repeatField.append(repeat);
+  const picks=el("fieldset","week-picker"), buttons=el("div","week-options"), hint=el("p","hint","A tarefa aparece nos dias escolhidos a partir da data de início.");
+  const error=el("p","hint","Selecione pelo menos um dia da semana.");
+  error.hidden=true;error.setAttribute("role","status");
+  picks.append(el("legend","","Dias da semana"),buttons,hint,error);
+  const dayNames=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+  for(const index of weekdayOrder){
+    const option=el("label","week-option"), input=el("input"), text=el("span","",weekdays[index]);
+    input.type="checkbox";input.name="weekday";input.value=String(index);input.checked=task?.weekdays?.includes(index)||false;
+    input.setAttribute("aria-label",dayNames[index]);
+    input.onchange=()=>{error.hidden=true;};
+    option.append(input,text);buttons.append(option);
+  }
+  const updateRepeat=()=>{picks.hidden=repeat.value!=="weekly";picks.disabled=picks.hidden;error.hidden=true;};
+  repeat.onchange=updateRepeat;updateRepeat();
+  show(task?"Editar tarefa":"Nova tarefa",[
+    field("title","O que você vai fazer?","text",task?.title||"",{required:true,maxLength:100,placeholder:"Ex.: praticar inglês por 15 minutos"}),
+    field("start","Data de início","date",task?.start||day,{required:true}),
+    field("time","Horário (opcional)","time",task?.time||""),wrap,repeatField,picks
+  ],data=>{
+    const title=data.get("title").trim(),start=data.get("start"),daily=data.get("repeat")==="daily",days=data.getAll("weekday").map(Number);
+    if(data.get("repeat")==="weekly"&&!days.length){error.hidden=false;buttons.querySelector("input").focus();return false;}
+    if(!title)return false;
+    const updated={id:task?.id||uid(),title,start,daily,time:data.get("time"),goal:data.get("goal"),done:task?.done||[]};
+    if(days.length)updated.weekdays=days;
+    state.tasks=task?state.tasks.map(item=>item.id===task.id?updated:item):[...state.tasks,updated];
+    if(!task||task.start!==start)day=start;
+  },task?()=>{state.tasks=state.tasks.filter(item=>item.id!==task.id);}:null);
+}
+function editGoal(goal){
+  show(goal?"Editar meta":"Nova meta",[
+    field("title","Nome da meta","text",goal?.title||"",{required:true,maxLength:70}),
+    field("target","Quantas tarefas por semana?","number",goal?.target||3,{required:true,min:1,max:999,step:1})
+  ],data=>{
+    const title=data.get("title").trim();if(!title)return;
+    const updated={id:goal?.id||uid(),title,target:Number(data.get("target"))};
+    state.goals=goal?state.goals.map(g=>g.id===goal.id?updated:g):[...state.goals,updated];
+  },goal?()=>{state.goals=state.goals.filter(g=>g.id!==goal.id);for(const task of state.tasks)if(task.goal===goal.id)task.goal="";}:null);
+}
+function exportReminder(time){
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){$("form").reportValidity();return;}
+  const start=new Date(), [hour,minute]=time.split(":").map(Number);
+  start.setHours(hour,minute,0,0);if(start<=new Date())start.setDate(start.getDate()+1);
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const calendar=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ritmo//Lembretes//PT","BEGIN:VEVENT","UID:"+uid()+"@ritmo","DTSTAMP:"+stamp,"DTSTART:"+dateKey(start).replaceAll("-","")+"T"+time.replace(":","")+"00","DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:Revisar minha rotina no Ritmo","BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT0M","DESCRIPTION:Revisar minha rotina no Ritmo","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  const url=URL.createObjectURL(new Blob([calendar],{type:"text/calendar;charset=utf-8"}));
+  const a=el("a");a.href=url;a.download="ritmo-lembrete-diario.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function editReminder(){
+  const time=field("time","Horário do lembrete","time",state.reminder.time,{required:true});
+  const exportBox=el("div");exportBox.append(
+    el("p","hint","O aviso do Ritmo aparece com a página aberta. Para receber avisos com o site fechado, importe o evento recorrente no seu calendário e confira as notificações do evento."),
+    btn("Baixar evento para calendário",()=>exportReminder(time.querySelector("input").value),"btn small")
+  );
+  show("Lembrete diário",[checkbox("enabled","Mostrar lembrete diário no Ritmo",state.reminder.enabled),time],data=>{
+    state.reminder={enabled:data.has("enabled"),time:data.get("time")};checkReminder();
+  },null,exportBox);
+}
+function checkReminder(){
+  const now=new Date(), key=dateKey(now), time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  if(!state.reminder.enabled){$("notice").hidden=true;return;}
+  if(time<state.reminder.time||state.lastReminder===key)return;
+  state.lastReminder=key;save();$("notice").textContent="Está na hora de revisar sua rotina."; $("notice").hidden=false;
+}
+function completion(task,key){
+  const goal=state.goals.find(item=>item.id===task.goal);
+  return {task:task.id, title:task.title, day:key, area:goal?.id||"", areaTitle:goal?.title||""};
+}
+function periodBounds(key,period){
+  const date=localDate(key), year=date.getFullYear(), month=date.getMonth();
+  if(period==="week"){
+    const start=move(key,-((date.getDay()+6)%7));
+    return [start,move(start,7)];
+  }
+  if(period==="month")return [dateKey(new Date(year,month,1)),dateKey(new Date(year,month+1,1))];
+  return [dateKey(new Date(year,0,1)),dateKey(new Date(year+1,0,1))];
+}
+function periodName(start,end,period){
+  if(period==="year")return start.slice(0,4);
+  if(period==="month")return new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric"}).format(localDate(start));
+  const format=new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"short",year:"numeric"});
+  return format.formatRange(localDate(start),localDate(move(end,-1)));
+}
+function ranked(entries,keyField,titleField){
+  const groups=new Map();
+  for(const entry of [...entries].sort((a,b)=>a.day.localeCompare(b.day))){
+    const key=entry[keyField];
+    if(!key)continue;
+    const previous=groups.get(key);
+    groups.set(key,{key,title:entry[titleField],count:(previous?.count||0)+1});
+  }
+  return [...groups.values()].sort((a,b)=>b.count-a.count||a.title.localeCompare(b.title,"pt-BR"));
+}
+function trendBuckets(start,end,period){
+  const items=[];
+  const startDate=localDate(start);
+  const monthNames=new Intl.DateTimeFormat("pt-BR",{month:"short"});
+  for(let key=start,index=0;key<end;index++){
+    const date=localDate(key);
+    const next=period==="year"?dateKey(new Date(startDate.getFullYear(),index+1,1)):move(key,period==="month"?7:1);
+    const label=period==="year"?monthNames.format(date).slice(0,3):period==="month"?String(date.getDate()):["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"][index];
+    items.push({start:key,end:next<end?next:end,label});
+    key=next;
+  }
+  return items;
+}
+function renderRanking(id,items,empty,previous){
+  const list=$(id);
+  list.replaceChildren();
+  if(!items.length){list.append(el("li","empty",empty));return;}
+  for(const item of items){
+    const row=el("li");
+    const count=el("span","",item.count+(item.count===1?" conclusão":" conclusões"));
+    if(previous){
+      const delta=item.count-(previous.get(item.key)||0);
+      count.append(el("small","",delta===0?"Sem variação":(delta>0?"+":"")+delta+" vs. anterior"));
+    }
+    row.append(el("span","",item.title),count);
+    list.append(row);
+  }
+}
+function renderPerformance(){
+  const [start,end]=periodBounds(reportAnchor,reportPeriod);
+  const [previous]=periodBounds(move(start,-1),reportPeriod);
+  const current=state.completions.filter(entry=>entry.day>=start&&entry.day<end);
+  const today=todayKey();
+  // Compare the current period with the same number of elapsed calendar days.
+  let priorEnd=start;
+  if(today>=start&&today<end){
+    let elapsed=start;
+    priorEnd=previous;
+    while(elapsed<=today&&priorEnd<start){elapsed=move(elapsed,1);priorEnd=move(priorEnd,1);}
+  }
+  const prior=state.completions.filter(entry=>entry.day>=previous&&entry.day<priorEnd);
+  const areas=ranked(current,"area","areaTitle");
+  const priorAreas=new Map(ranked(prior,"area","areaTitle").map(item=>[item.key,item.count]));
+  const currentAreaKeys=new Set(areas.map(item=>item.key));
+  const reportAreas=[...areas,...ranked(prior,"area","areaTitle").filter(item=>!currentAreaKeys.has(item.key)).map(item=>({...item,count:0}))];
+  const delta=current.length-prior.length;
+  $("period-label").textContent=periodName(start,end,reportPeriod);
+  $("period-next").disabled=end>todayKey();
+  $("metric-done").textContent=current.length;
+  $("metric-days").textContent=new Set(current.map(entry=>entry.day)).size;
+  $("metric-delta").textContent=delta===0?"Igual ao período anterior":(delta>0?"+":"")+delta+" vs. período anterior";
+  $("metric-area").textContent=areas[0]?.title||"—";
+  $("metric-area-count").textContent=areas[0]?areas[0].count+(areas[0].count===1?" conclusão":" conclusões"):"Sem conclusões vinculadas";
+  const buckets=trendBuckets(start,end,reportPeriod).map(bucket=>({...bucket,count:current.filter(entry=>entry.day>=bucket.start&&entry.day<bucket.end).length}));
+  const max=Math.max(1,...buckets.map(bucket=>bucket.count));
+  const chart=$("trend-bars");
+  chart.replaceChildren();
+  for(const bucket of buckets){
+    const bar=el("li");
+    const track=el("div","bar-track"),fill=el("div","bar-fill");
+    track.setAttribute("aria-hidden","true");
+    fill.style.height=(bucket.count/max*100)+"%";
+    fill.style.width="100%";
+    track.append(fill);
+    bar.append(el("strong","",bucket.count),track,el("span","",bucket.label));
+    bar.title=bucket.start+(move(bucket.end,-1)===bucket.start?"":" a "+move(bucket.end,-1));
+    chart.append(bar);
+  }
+  renderRanking("top-tasks",ranked(current,"task","title").slice(0,5),"Nenhuma tarefa concluída no período.");
+  renderRanking("top-areas",reportAreas,"Vincule uma tarefa a uma meta para acompanhar essa área.",priorAreas);
+}
+function openView(performance){
+  $("planner-view").hidden=performance;
+  $("performance-view").hidden=!performance;
+  $("nav-planner").setAttribute("aria-pressed",String(!performance));
+  $("nav-performance").setAttribute("aria-pressed",String(performance));
+  if(performance)renderPerformance();
+}
+$("nav-planner").onclick=()=>openView(false);
+$("nav-performance").onclick=()=>openView(true);
+$("period-prev").onclick=()=>{reportAnchor=move(periodBounds(reportAnchor,reportPeriod)[0],-1);renderPerformance();};
+$("period-next").onclick=()=>{const next=periodBounds(reportAnchor,reportPeriod)[1];if(next<=todayKey()){reportAnchor=next;renderPerformance();}};
+for(const option of document.querySelectorAll('input[name="period"]')){
+  option.onchange=()=>{reportPeriod=option.value;reportAnchor=todayKey();renderPerformance();};
+}
+
+$("new-task").onclick=()=>editTask();
+$("new-goal").onclick=()=>editGoal();
+$("reminder-button").onclick=editReminder;
+$("day").onchange=e=>{if(e.target.value){day=e.target.value;render();}};
+$("prev").onclick=()=>{day=move(day,-1);render();};
+$("next").onclick=()=>{day=move(day,1);render();};
+$("today").onclick=()=>{day=todayKey();render();};
+let lastDay=todayKey();
+setInterval(()=>{const current=todayKey();if(current!==lastDay){if(day===lastDay)day=current;lastDay=current;render();}checkReminder();},20000);
+const legacyCsvColumns=["tipo","id","titulo","data","hora","diaria","meta_id","meta_titulo","alvo_semanal"];
+const csvColumns=[...legacyCsvColumns,"dias_da_semana"];
+function csvCell(value){
+  let string=String(value??"");
+  // Keep user text inert when the backup is opened in a spreadsheet.
+  if(/^['\t\r\n]|^\s*[=+@-]/u.test(string))string="'"+string;
+  return '"'+string.replaceAll('"','""')+'"';
+}
+function backupCsv(data){
+  const rows=[
+    csvColumns,
+    ["ritmo-v2","","",data.lastReminder,data.reminder.time,data.reminder.enabled?"1":"0"],
+    ...data.goals.map(goal=>["meta",goal.id,goal.title,"","","","","",goal.target]),
+    ...data.tasks.flatMap(task=>[
+      ["tarefa",task.id,task.title,task.start,task.time,task.daily?"1":"0",task.goal,"","",task.weekdays?.join("|")],
+      ...task.done.map(date=>["check",task.id,"",date])
+    ]),
+    ...data.completions.map(entry=>["historico",entry.task,entry.title,entry.day,"","",entry.area,entry.areaTitle])
+  ];
+  return "\uFEFF"+rows.map(row=>csvColumns.map((_,index)=>csvCell(row[index])).join(",")).join("\r\n")+"\r\n";
+}
+function csvRows(raw){
+  const input=raw.replace(/^\uFEFF/,"");
+  const rows=[];
+  let row=[],cell="",quoted=false,closed=false;
+  const pushCell=()=>{row.push(cell.startsWith("'")?cell.slice(1):cell);cell="";closed=false;};
+  const pushRow=()=>{pushCell();if(row.some(Boolean))rows.push(row);row=[];};
+  for(let index=0;index<input.length;index++){
+    const char=input[index];
+    if(quoted){
+      if(char!=='"'){cell+=char;continue;}
+      if(input[index+1]==='"'){cell+='"';index++;continue;}
+      quoted=false;closed=true;continue;
+    }
+    if(char===","){pushCell();continue;}
+    if(char==="\n"||char==="\r"){
+      pushRow();
+      if(char==="\r"&&input[index+1]==="\n")index++;
+      continue;
+    }
+    if(closed)throw new Error("Há uma célula inválida no CSV.");
+    if(char==='"'){
+      if(cell)throw new Error("Há aspas fora de posição no CSV.");
+      quoted=true;
+    }else cell+=char;
+  }
+  if(quoted)throw new Error("O CSV termina no meio de uma célula.");
+  if(row.length||cell||closed)pushRow();
+  return rows;
+}
+const backupId=value=>/^[a-z0-9-]{1,100}$/i.test(value);
+const backupDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&dateKey(localDate(value))===value;
+const backupTime=value=>/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+const backupFlag=value=>value==="0"||value==="1";
+const backupTitle=(value,max)=>value.trim().length>0&&value.length<=max;
+function readBackup(raw){
+  const [header,settings,...rows]=csvRows(raw);
+  const version=settings?.[0];
+  const columns=version==="ritmo-v1"?legacyCsvColumns:csvColumns;
+  if(!["ritmo-v1","ritmo-v2"].includes(version)||!header||header.length!==columns.length||!header.every((column,index)=>column===columns[index])){
+    throw new Error("Escolha um CSV exportado pelo Ritmo.");
+  }
+  const fail=()=>{throw new Error("O backup contém dados inválidos ou incompletos.");};
+  const [, , , lastReminder,time,enabled]=settings;
+  if(settings.length!==columns.length||!backupTime(time)||!backupFlag(enabled)||(lastReminder&&!backupDate(lastReminder)))fail();
+  const tasks=new Map(),goals=new Map(),checks=[],completions=new Map();
+  for(const row of rows){
+    const [type,id,title,day,hour,daily,area,areaTitle,target,weekdays=""]=row;
+    if(row.length!==columns.length||!backupId(id))fail();
+    switch(type){
+      case "meta":
+        if(goals.has(id)||!backupTitle(title,70)||!/^[1-9]\d{0,2}$/.test(target))fail();
+        goals.set(id,{id,title,target:Number(target)});
+        break;
+      case "tarefa":
+        if(tasks.has(id)||!backupTitle(title,100)||!backupDate(day)||(hour&&!backupTime(hour))||!backupFlag(daily)||(area&&!backupId(area)))fail();
+        const task={id,title,start:day,time:hour,daily:daily==="1",goal:area,done:[]};
+        if(weekdays){
+          if(task.daily||!/^[0-6](\|[0-6])*$/.test(weekdays)||weekdays.length>13)fail();
+          task.weekdays=weekdays.split("|").map(Number);
+          if(new Set(task.weekdays).size!==task.weekdays.length)fail();
+        }
+        tasks.set(id,task);
+        break;
+      case "check":
+        if(!backupDate(day))fail();
+        checks.push({id,day});
+        break;
+      case "historico": {
+        const key=id+"|"+day;
+        if(completions.has(key)||!backupDate(day)||!backupTitle(title,100)||(area?!(backupId(area)&&backupTitle(areaTitle,70)):areaTitle))fail();
+        completions.set(key,{task:id,title,day,area,areaTitle});
+        break;
+      }
+      default: fail();
+    }
+  }
+  for(const task of tasks.values())if(task.goal&&!goals.has(task.goal))fail();
+  const seenChecks=new Set();
+  for(const {id,day} of checks){
+    const task=tasks.get(id),key=id+"|"+day;
+    if(!task||(version==="ritmo-v1"&&!isScheduled(task,day))||seenChecks.has(key)||!completions.has(key))fail();
+    seenChecks.add(key);
+    task.done.push(day);
+  }
+  return {tasks:[...tasks.values()],goals:[...goals.values()],completions:[...completions.values()],reminder:{time,enabled:enabled==="1"},lastReminder};
+}
+function downloadBackup(){
+  const url=URL.createObjectURL(new Blob([backupCsv(state)],{type:"text/csv;charset=utf-8"}));
+  const link=el("a");
+  link.href=url;
+  link.download="ritmo-backup-"+todayKey()+".csv";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function openBackup(){
+  const dialog=$("backup-dialog");
+  $("backup-form").reset();
+  $("backup-feedback").textContent="";
+  dialog.showModal();
+}
+$("backup-button").onclick=openBackup;
+$("backup-export").onclick=downloadBackup;
+$("backup-close").onclick=()=>$("backup-dialog").close();
+$("backup-form").onsubmit=async event=>{
+  event.preventDefault();
+  const input=$("backup-file"),file=input.files[0],feedback=$("backup-feedback"),submit=$("backup-import");
+  if(!file)return;
+  submit.disabled=true;
+  feedback.textContent="";
+  try{
+    if(file.size>20*1024*1024)throw new Error("O arquivo excede 20 MB.");
+    const next=readBackup(await file.text());
+    if(!$("backup-dialog").open||input.files[0]!==file)return;
+    const message="O CSV tem "+next.tasks.length+" tarefas, "+next.goals.length+" metas e "+next.completions.length+" conclusões no histórico. Substituir os dados deste navegador?";
+    if(!confirm(message))return;
+    try{localStorage.setItem(storageKey,JSON.stringify(next));}
+    catch{throw new Error("O navegador não conseguiu salvar o backup. Seus dados atuais foram preservados.");}
+    state=next;
+    render();
+    checkReminder();
+    feedback.textContent="Backup importado com sucesso.";
+    $("backup-form").reset();
+  }catch(error){feedback.textContent=error.message||"Não foi possível ler o arquivo.";}
+  finally{submit.disabled=false;}
+};
+
+render();checkReminder();
+</script>
+</body>
+</html>
